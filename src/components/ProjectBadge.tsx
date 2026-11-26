@@ -10,12 +10,22 @@ export default function ProjectBadge({ project, className = '' }: ProjectBadgePr
   const { t } = useLanguage()
 
   return (
-    <span
-      className={`brutal font-bold uppercase px-2 py-0.5 rounded-full border-[2px] border-zinc-100 text-white [--brutal-x:2px] [--brutal-y:2px] ${
-        project.personal ? 'bg-purple-500' : 'bg-indigo-500'
-      } ${className}`}
-    >
-      {project.personal ? t.projects.personalBadge : t.projects.educationalBadge}
-    </span>
+    <>
+      <span
+        className={`brutal font-bold uppercase px-2 py-0.5 rounded-full border-[2px] border-zinc-100 text-white [--brutal-x:2px] [--brutal-y:2px] ${
+          project.personal ? 'bg-purple-500' : 'bg-indigo-500'
+        } ${className}`}
+      >
+        {project.personal ? t.projects.personalBadge : t.projects.educationalBadge}
+      </span>
+      {project.semester && (
+        <span
+          className={`font-bold tabular-nums px-2 py-0.5 rounded-full border-[2px] border-zinc-100/40 text-zinc-300 ${className}`}
+          title={t.projects.semesterLabel}
+        >
+          {project.semester.year}/{project.semester.term}
+        </span>
+      )}
+    </>
   )
 }

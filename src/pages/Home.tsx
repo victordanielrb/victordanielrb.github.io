@@ -12,7 +12,13 @@ function HomeContent() {
   const { t } = useLanguage()
 
   const personalProjects = t.projectList.filter((project) => project.personal)
-  const educationalProjects = t.projectList.filter((project) => !project.personal)
+  // Educational (FATEC API) projects: most recent year/semester first;
+  // entries without a semester (e.g. the portfolio itself) go last.
+  const termKey = (p: (typeof t.projectList)[number]) =>
+    p.semester ? p.semester.year * 10 + p.semester.term : -1
+  const educationalProjects = t.projectList
+    .filter((project) => !project.personal)
+    .sort((a, b) => termKey(b) - termKey(a))
 
   return (
     <div className="min-h-full text-white">

@@ -9,6 +9,8 @@ export interface Project {
   link: string
   image: string
   personal?: boolean
+  /** Academic term (FATEC API) — used to order educational projects. */
+  semester?: { year: number; term: 1 | 2 }
 }
 
 export interface TechItem {
@@ -45,6 +47,7 @@ export interface Translations {
     educationalBadge: string
     challenges: string
     viewProject: string
+    semesterLabel: string
   }
   projectList: Project[]
   technologies: {
@@ -127,6 +130,7 @@ const projectsEn: Project[] = [
     tags: ['Flutter', 'FastAPI', 'Python', 'MongoDB', 'Docker', 'NLP', 'Product Owner'],
     link: 'https://github.com/Equipe-Skyfall/themis',
     image: '/img/themis.png',
+    semester: { year: 2026, term: 1 },
   },
   {
     title: 'TrackerFi',
@@ -158,6 +162,7 @@ const projectsEn: Project[] = [
     tags: ['React', 'Tailwind', 'TypeScript', 'AWS', 'Docker'],
     link: 'https://github.com/Equipe-Skyfall/skytrack',
     image: '/img/skytrack.jpg',
+    semester: { year: 2025, term: 2 },
   },
   {
     title: 'NectoPoint',
@@ -172,6 +177,47 @@ const projectsEn: Project[] = [
     tags: ['React.js', 'Scrum Master', 'Agile', 'Front-end'],
     link: 'https://github.com/Equipe-Skyfall/nectopoint',
     image: '/img/nectopoint.jpg',
+    semester: { year: 2025, term: 1 },
+  },
+  {
+    title: 'Inv.Sort',
+    description:
+      'Inventory management system built for a real client during the 2nd-semester API (FATEC SJC). Handles product and category registration, stock in/out movements, low-stock and expiry alerts, and trend analysis to help plan purchases.',
+    contributions: [
+      'Took over as Scrum Master mid-sprint — ran ceremonies, tracked the backlog in Jira and kept the team aligned through delivery',
+      'Built the inventory feature on the frontend: product listing, registration and stock movement flows',
+      'Designed and implemented the inventory screens in React with Tailwind, consuming the Node.js/Express API',
+    ],
+    tags: ['React', 'Tailwind', 'Node.js', 'Express', 'MySQL', 'Prisma', 'Scrum Master'],
+    link: 'https://github.com/BugBustersFatecSJC/inv.sort',
+    image: '/img/invsort.png',
+    semester: { year: 2024, term: 2 },
+  },
+  {
+    title: 'Smart Farm',
+    description:
+      'Web app to collect and visualize data from an automated indoor-farming greenhouse — air and soil humidity, temperature and water volume — with charts, daily averages and date-range search. 1st-semester API at FATEC SJC.',
+    contributions: [
+      'Owned the analytics features and screens: data charts, filters by field and period, and the daily-averages overview',
+      'Implemented the overview showing the averages for each day and the error page for filters on non-existent dates',
+      'Built the analytics views with HTML, CSS and JavaScript on top of a Flask + MySQL backend',
+    ],
+    tags: ['Flask', 'Python', 'JavaScript', 'MySQL', 'HTML', 'CSS'],
+    link: 'https://github.com/BugBustersFatecSJC/Smart-farm',
+    image: '/img/smartfarm.jpg',
+    semester: { year: 2024, term: 1 },
+  },
+  {
+    title: 'API Portfolio',
+    description:
+      'Portfolio documenting the Integrated Project Learning (API) projects from the Multiplatform Software Development course at FATEC SJC — each semester a real client brings a problem that the team solves.',
+    contributions: [
+      'Documented each project: client, problem, stack and personal contributions',
+      'Recorded hard and soft skills developed and the lessons learned in every semester',
+    ],
+    tags: ['Documentation', 'Scrum', 'FATEC'],
+    link: 'https://github.com/victordanielrb/portfolio_dsm',
+    image: '/img/portfolio_dsm.png',
   },
 ]
 
@@ -220,6 +266,7 @@ const projectsPt: Project[] = [
     tags: ['Flutter', 'FastAPI', 'Python', 'MongoDB', 'Docker', 'NLP', 'Product Owner'],
     link: 'https://github.com/Equipe-Skyfall/themis',
     image: '/img/themis.png',
+    semester: { year: 2026, term: 1 },
   },
   {
     title: 'TrackerFi',
@@ -251,6 +298,7 @@ const projectsPt: Project[] = [
     tags: ['React', 'Tailwind', 'TypeScript', 'AWS', 'Docker'],
     link: 'https://github.com/Equipe-Skyfall/skytrack',
     image: '/img/skytrack.jpg',
+    semester: { year: 2025, term: 2 },
   },
   {
     title: 'NectoPoint',
@@ -265,6 +313,47 @@ const projectsPt: Project[] = [
     tags: ['React.js', 'Scrum Master', 'Agile', 'Front-end'],
     link: 'https://github.com/Equipe-Skyfall/nectopoint',
     image: '/img/nectopoint.jpg',
+    semester: { year: 2025, term: 1 },
+  },
+  {
+    title: 'Inv.Sort',
+    description:
+      'Sistema de controle de estoque desenvolvido para um cliente real na API do 2º semestre (FATEC SJC). Cadastro de produtos e categorias, movimentações de entrada e saída, alertas de baixo estoque e de validade, e análise de tendências para planejar compras.',
+    contributions: [
+      'Assumi o papel de Scrum Master no meio de uma sprint — conduzi as cerimônias, acompanhei o backlog no Jira e mantive o time alinhado até a entrega',
+      'Desenvolvi a feature de inventário no frontend: listagem, cadastro de produtos e fluxos de movimentação de estoque',
+      'Design e implementação das telas de inventário em React com Tailwind, consumindo a API Node.js/Express',
+    ],
+    tags: ['React', 'Tailwind', 'Node.js', 'Express', 'MySQL', 'Prisma', 'Scrum Master'],
+    link: 'https://github.com/BugBustersFatecSJC/inv.sort',
+    image: '/img/invsort.png',
+    semester: { year: 2024, term: 2 },
+  },
+  {
+    title: 'Smart Farm',
+    description:
+      'Aplicação web para coleta e visualização dos dados de uma estufa automatizada de agricultura indoor — umidade do ar e do solo, temperatura e volume de água — com gráficos, médias diárias e busca por período. API do 1º semestre na FATEC SJC.',
+    contributions: [
+      'Responsável pelas features e telas de analytics: gráficos dos dados, filtros por campo e período e o resumo de médias diárias',
+      'Implementei o overview com as médias de cada dia e a página de erro para filtros em datas inexistentes',
+      'Construí as telas de análise com HTML, CSS e JavaScript sobre um backend Flask + MySQL',
+    ],
+    tags: ['Flask', 'Python', 'JavaScript', 'MySQL', 'HTML', 'CSS'],
+    link: 'https://github.com/BugBustersFatecSJC/Smart-farm',
+    image: '/img/smartfarm.jpg',
+    semester: { year: 2024, term: 1 },
+  },
+  {
+    title: 'Portfólio das APIs',
+    description:
+      'Portfólio que documenta os projetos de Aprendizagem por Projetos Integrados (API) do curso de Desenvolvimento de Software Multiplataforma na FATEC SJC — a cada semestre um cliente real apresenta uma dor que o time resolve.',
+    contributions: [
+      'Documentação de cada projeto: cliente, problema, stack e contribuições pessoais',
+      'Registro das hard e soft skills desenvolvidas e das lições aprendidas em cada semestre',
+    ],
+    tags: ['Documentação', 'Scrum', 'FATEC'],
+    link: 'https://github.com/victordanielrb/portfolio_dsm',
+    image: '/img/portfolio_dsm.png',
   },
 ]
 
@@ -291,6 +380,7 @@ export const translations: Record<Language, Translations> = {
       educationalBadge: 'Educational',
       challenges: 'Challenges',
       viewProject: 'View Project',
+      semesterLabel: 'Year / semester',
     },
     projectList: projectsEn,
     technologies: {
@@ -347,6 +437,7 @@ export const translations: Record<Language, Translations> = {
       educationalBadge: 'Educacional',
       challenges: 'Desafios',
       viewProject: 'Ver Projeto',
+      semesterLabel: 'Ano / semestre',
     },
     projectList: projectsPt,
     technologies: {
