@@ -26,6 +26,14 @@ export default function ProjectBadge({ project, className = '' }: ProjectBadgePr
           {project.semester.year}/{project.semester.term}
         </span>
       )}
+      {project.inProgress && (
+        <span
+          className={`inline-flex items-center gap-1.5 font-bold uppercase px-2 py-0.5 rounded-full border-[2px] border-amber-300/60 text-amber-300 ${className}`}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" aria-hidden="true" />
+          {t.projects.inProgressBadge}
+        </span>
+      )}
     </>
   )
 }

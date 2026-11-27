@@ -1,3 +1,6 @@
+/** Resolves a file in public/ against the build's base path. */
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+
 export type Language = 'en' | 'pt'
 
 export interface Project {
@@ -11,6 +14,7 @@ export interface Project {
   personal?: boolean
   /** Academic term (FATEC API) — used to order educational projects. */
   semester?: { year: number; term: 1 | 2 }
+  inProgress?: boolean
 }
 
 export interface TechItem {
@@ -48,6 +52,7 @@ export interface Translations {
     challenges: string
     viewProject: string
     semesterLabel: string
+    inProgressBadge: string
   }
   projectList: Project[]
   technologies: {
@@ -99,7 +104,7 @@ const projectsEn: Project[] = [
     ],
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'MongoDB', 'Cloudflare R2', 'NFC', 'Docker'],
     link: 'https://github.com/victordanielrb/taggify',
-    image: '/img/taggify.png',
+    image: asset('img/taggify.png'),
     personal: true,
   },
   {
@@ -115,8 +120,24 @@ const projectsEn: Project[] = [
     ],
     tags: ['React', 'FastAPI', 'Python', 'Gemini AI', 'AI Agents', 'Bun'],
     link: 'https://github.com/victordanielrb/vibez',
-    image: '/img/vibez.png',
+    image: asset('img/vibez.png'),
     personal: true,
+  },
+  {
+    title: 'CHATin',
+    description:
+      'AI study coach via chat focused on ENEM content: it recognizes the subject and topic being discussed, saves summaries to a personal library, generates and auto-grades quizzes that adapt to the student’s level, recommends what to study next and searches the web citing its sources. 6th-semester API at FATEC SJC in partnership with GSW.',
+    contributions: [
+      'Built frontend screens in Next.js with Tailwind',
+      'Developed backend features in Python with FastAPI and PostgreSQL',
+      'Designed the LLM pipeline with Gemini and Google ADK agents',
+      'Defined the search tools (web search) the agent uses to fetch and cite sources',
+    ],
+    tags: ['Next.js', 'Tailwind', 'FastAPI', 'Python', 'PostgreSQL', 'Gemini AI', 'Google ADK', 'AI Agents'],
+    link: 'https://github.com/Equipe-Skyfall/chatin',
+    image: asset('img/chatin.jpg'),
+    semester: { year: 2026, term: 2 },
+    inProgress: true,
   },
   {
     title: 'Themis',
@@ -129,7 +150,7 @@ const projectsEn: Project[] = [
     ],
     tags: ['Flutter', 'FastAPI', 'Python', 'MongoDB', 'Docker', 'NLP', 'Product Owner'],
     link: 'https://github.com/Equipe-Skyfall/themis',
-    image: '/img/themis.png',
+    image: asset('img/themis.png'),
     semester: { year: 2026, term: 1 },
   },
   {
@@ -147,7 +168,7 @@ const projectsEn: Project[] = [
     ],
     tags: ['React Native', 'Node.js', 'TypeScript', 'MongoDB', 'Redis', 'Microservices'],
     link: 'https://github.com/victordanielrb/trackerfi',
-    image: '/img/tracker_fi.jpg',
+    image: asset('img/tracker_fi.jpg'),
     personal: true,
   },
   {
@@ -161,7 +182,7 @@ const projectsEn: Project[] = [
     ],
     tags: ['React', 'Tailwind', 'TypeScript', 'AWS', 'Docker'],
     link: 'https://github.com/Equipe-Skyfall/skytrack',
-    image: '/img/skytrack.jpg',
+    image: asset('img/skytrack.jpg'),
     semester: { year: 2025, term: 2 },
   },
   {
@@ -176,7 +197,7 @@ const projectsEn: Project[] = [
     ],
     tags: ['React.js', 'Scrum Master', 'Agile', 'Front-end'],
     link: 'https://github.com/Equipe-Skyfall/nectopoint',
-    image: '/img/nectopoint.jpg',
+    image: asset('img/nectopoint.jpg'),
     semester: { year: 2025, term: 1 },
   },
   {
@@ -190,7 +211,7 @@ const projectsEn: Project[] = [
     ],
     tags: ['React', 'Tailwind', 'Node.js', 'Express', 'MySQL', 'Prisma', 'Scrum Master'],
     link: 'https://github.com/BugBustersFatecSJC/inv.sort',
-    image: '/img/invsort.png',
+    image: asset('img/invsort.png'),
     semester: { year: 2024, term: 2 },
   },
   {
@@ -204,20 +225,8 @@ const projectsEn: Project[] = [
     ],
     tags: ['Flask', 'Python', 'JavaScript', 'MySQL', 'HTML', 'CSS'],
     link: 'https://github.com/BugBustersFatecSJC/Smart-farm',
-    image: '/img/smartfarm.jpg',
+    image: asset('img/smartfarm.jpg'),
     semester: { year: 2024, term: 1 },
-  },
-  {
-    title: 'API Portfolio',
-    description:
-      'Portfolio documenting the Integrated Project Learning (API) projects from the Multiplatform Software Development course at FATEC SJC — each semester a real client brings a problem that the team solves.',
-    contributions: [
-      'Documented each project: client, problem, stack and personal contributions',
-      'Recorded hard and soft skills developed and the lessons learned in every semester',
-    ],
-    tags: ['Documentation', 'Scrum', 'FATEC'],
-    link: 'https://github.com/victordanielrb/portfolio_dsm',
-    image: '/img/portfolio_dsm.png',
   },
 ]
 
@@ -235,7 +244,7 @@ const projectsPt: Project[] = [
     ],
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'MongoDB', 'Cloudflare R2', 'NFC', 'Docker'],
     link: 'https://github.com/victordanielrb/taggify',
-    image: '/img/taggify.png',
+    image: asset('img/taggify.png'),
     personal: true,
   },
   {
@@ -251,8 +260,24 @@ const projectsPt: Project[] = [
     ],
     tags: ['React', 'FastAPI', 'Python', 'Gemini AI', 'AI Agents', 'Bun'],
     link: 'https://github.com/victordanielrb/vibez',
-    image: '/img/vibez.png',
+    image: asset('img/vibez.png'),
     personal: true,
+  },
+  {
+    title: 'CHATin',
+    description:
+      'Coach de estudos com IA via chat focado no conteúdo do ENEM: reconhece a matéria e o tópico da conversa, salva resumos numa biblioteca pessoal, gera e corrige questionários que se adaptam ao nível do estudante, recomenda o que estudar a seguir e busca na web citando as fontes. API do 6º semestre na FATEC SJC em parceria com a GSW.',
+    contributions: [
+      'Desenvolvimento de telas no frontend com Next.js e Tailwind',
+      'Desenvolvimento de features no backend em Python com FastAPI e PostgreSQL',
+      'Construção do pipeline da LLM com Gemini e agentes Google ADK',
+      'Definição das tools de busca (web search) que o agente usa para buscar e citar fontes',
+    ],
+    tags: ['Next.js', 'Tailwind', 'FastAPI', 'Python', 'PostgreSQL', 'Gemini AI', 'Google ADK', 'AI Agents'],
+    link: 'https://github.com/Equipe-Skyfall/chatin',
+    image: asset('img/chatin.jpg'),
+    semester: { year: 2026, term: 2 },
+    inProgress: true,
   },
   {
     title: 'Themis',
@@ -265,7 +290,7 @@ const projectsPt: Project[] = [
     ],
     tags: ['Flutter', 'FastAPI', 'Python', 'MongoDB', 'Docker', 'NLP', 'Product Owner'],
     link: 'https://github.com/Equipe-Skyfall/themis',
-    image: '/img/themis.png',
+    image: asset('img/themis.png'),
     semester: { year: 2026, term: 1 },
   },
   {
@@ -283,7 +308,7 @@ const projectsPt: Project[] = [
     ],
     tags: ['React Native', 'Node.js', 'TypeScript', 'MongoDB', 'Redis', 'Microservices'],
     link: 'https://github.com/victordanielrb/trackerfi',
-    image: '/img/tracker_fi.jpg',
+    image: asset('img/tracker_fi.jpg'),
     personal: true,
   },
   {
@@ -297,7 +322,7 @@ const projectsPt: Project[] = [
     ],
     tags: ['React', 'Tailwind', 'TypeScript', 'AWS', 'Docker'],
     link: 'https://github.com/Equipe-Skyfall/skytrack',
-    image: '/img/skytrack.jpg',
+    image: asset('img/skytrack.jpg'),
     semester: { year: 2025, term: 2 },
   },
   {
@@ -312,7 +337,7 @@ const projectsPt: Project[] = [
     ],
     tags: ['React.js', 'Scrum Master', 'Agile', 'Front-end'],
     link: 'https://github.com/Equipe-Skyfall/nectopoint',
-    image: '/img/nectopoint.jpg',
+    image: asset('img/nectopoint.jpg'),
     semester: { year: 2025, term: 1 },
   },
   {
@@ -326,7 +351,7 @@ const projectsPt: Project[] = [
     ],
     tags: ['React', 'Tailwind', 'Node.js', 'Express', 'MySQL', 'Prisma', 'Scrum Master'],
     link: 'https://github.com/BugBustersFatecSJC/inv.sort',
-    image: '/img/invsort.png',
+    image: asset('img/invsort.png'),
     semester: { year: 2024, term: 2 },
   },
   {
@@ -340,20 +365,8 @@ const projectsPt: Project[] = [
     ],
     tags: ['Flask', 'Python', 'JavaScript', 'MySQL', 'HTML', 'CSS'],
     link: 'https://github.com/BugBustersFatecSJC/Smart-farm',
-    image: '/img/smartfarm.jpg',
+    image: asset('img/smartfarm.jpg'),
     semester: { year: 2024, term: 1 },
-  },
-  {
-    title: 'Portfólio das APIs',
-    description:
-      'Portfólio que documenta os projetos de Aprendizagem por Projetos Integrados (API) do curso de Desenvolvimento de Software Multiplataforma na FATEC SJC — a cada semestre um cliente real apresenta uma dor que o time resolve.',
-    contributions: [
-      'Documentação de cada projeto: cliente, problema, stack e contribuições pessoais',
-      'Registro das hard e soft skills desenvolvidas e das lições aprendidas em cada semestre',
-    ],
-    tags: ['Documentação', 'Scrum', 'FATEC'],
-    link: 'https://github.com/victordanielrb/portfolio_dsm',
-    image: '/img/portfolio_dsm.png',
   },
 ]
 
@@ -381,6 +394,7 @@ export const translations: Record<Language, Translations> = {
       challenges: 'Challenges',
       viewProject: 'View Project',
       semesterLabel: 'Year / semester',
+      inProgressBadge: 'In progress',
     },
     projectList: projectsEn,
     technologies: {
@@ -409,7 +423,7 @@ export const translations: Record<Language, Translations> = {
       {
         label: 'Download CV',
         icon: 'fas fa-file-arrow-down',
-        href: '/Victor_Daniel_Ramos_Bessa_EN_CV.pdf',
+        href: asset('Victor_Daniel_Ramos_Bessa_EN_CV.pdf'),
         download: true,
         filename: 'Victor_Daniel_Ramos_Bessa_EN_CV.pdf',
       },
@@ -438,6 +452,7 @@ export const translations: Record<Language, Translations> = {
       challenges: 'Desafios',
       viewProject: 'Ver Projeto',
       semesterLabel: 'Ano / semestre',
+      inProgressBadge: 'Em andamento',
     },
     projectList: projectsPt,
     technologies: {
@@ -466,7 +481,7 @@ export const translations: Record<Language, Translations> = {
       {
         label: 'Baixar CV',
         icon: 'fas fa-file-arrow-down',
-        href: '/Victor_Daniel_Ramos_Bessa_CV.pdf',
+        href: asset('Victor_Daniel_Ramos_Bessa_CV.pdf'),
         download: true,
         filename: 'Victor_Daniel_Ramos_Bessa_CV.pdf',
       },
